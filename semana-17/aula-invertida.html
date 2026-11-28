@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Cómo revisa un comité · Semana 17</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f3f5f2;--surface:#fff;--ink:#17211d;--muted:#5b6862;--line:#d6ddd8;--u3:#4b4f9a;--u3s:#e4e5f5;--ac:#b5651d;--acs:#f5e8d2;--gr:#1f6f6a;--grs:#dcefed;
+--f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--f-ser:"Fraunces",Georgia,serif;--f-mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111816;--surface:#18211e;--ink:#e4ebe7;--muted:#9aa8a1;--line:#2c3833;--u3:#a3a7ee;--u3s:#262849;--ac:#e2a84a;--acs:#3a2d16;--gr:#5cc0b8;--grs:#1d3634;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111816;--surface:#18211e;--ink:#e4ebe7;--muted:#9aa8a1;--line:#2c3833;--u3:#a3a7ee;--u3s:#262849;--ac:#e2a84a;--acs:#3a2d16;--gr:#5cc0b8;--grs:#1d3634;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45;overflow:hidden}
+.deck{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:12px;padding:12px max(16px,env(safe-area-inset-left));font-size:.8rem;color:var(--muted)}
+.top a{color:var(--muted)}
+.bar{flex:1;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--u3);width:0;transition:width .4s}
+.stage{flex:1;position:relative;overflow:hidden}
+.sl{position:absolute;inset:0;padding:12px 16px 24px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:18px;text-align:center;opacity:0;pointer-events:none;transform:translateX(30px);transition:opacity .45s,transform .45s;overflow-y:auto}
+.sl.on{opacity:1;pointer-events:auto;transform:none}
+.sl.prev{transform:translateX(-30px)}
+.in{max-width:760px;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px}
+.k{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--u3)}
+h1,h2{font-family:var(--f-ser);margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2rem,7vw,3.6rem);font-weight:900}
+h2{font-size:clamp(1.5rem,5vw,2.5rem);font-weight:700}
+p{margin:0;max-width:56ch;text-wrap:pretty}
+.big{font-family:var(--f-ser);font-weight:900;font-size:clamp(3rem,14vw,6.5rem);line-height:1;color:var(--ac)}
+.tagx{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:var(--acs);color:var(--ac)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px;text-align:left}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.85rem}
+.chip b{display:block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr;gap:10px;width:100%;text-align:left}
+@media(min-width:620px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.card .n{font-family:var(--f-ser);font-weight:900;font-size:1.6rem;color:var(--u3);line-height:1}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:16px;text-align:left;width:min(100%,420px)}
+.mock.paper{border-top:6px solid var(--gr)}
+.mock .h{font-family:var(--f-ser);font-weight:900;font-size:1.3rem;line-height:1.1;margin-bottom:6px}
+.mock .s{font-size:.85rem;color:var(--muted)}
+.lines i{display:block;height:7px;border-radius:4px;background:var(--line);margin:7px 0}
+.phone{width:220px;border:3px solid var(--ink);border-radius:28px;padding:16px 10px;background:var(--surface)}
+.bub{background:var(--grs);border-radius:14px 14px 14px 4px;padding:10px;text-align:left;font-size:.85rem}
+.bub .img{height:90px;border-radius:10px;background:linear-gradient(135deg,var(--gr),var(--ac));margin-bottom:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-ser);font-weight:900;font-size:2rem}
+.poster{width:min(100%,300px);aspect-ratio:3/4;border:3px solid var(--ink);background:var(--acs);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px}
+.poster .big{font-size:4rem}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;text-align:left}
+.vs .card b{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.no b{color:var(--ac)} .si b{color:var(--gr)}
+.tl.dots{position:relative;gap:18px}.tl.dots:before{content:"";position:absolute;left:23px;top:22px;bottom:22px;border-left:3px dotted var(--u3)}.tl.dots div{position:relative}
+.tl{display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px;text-align:left}
+.tl div{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px}
+.tl .d{width:26px;height:26px;border-radius:50%;background:var(--u3);color:var(--surface);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;flex:none}
+.tl .hot{border-color:var(--u3);background:var(--u3s)}
+.a{opacity:0;transform:translateY(14px)}
+.sl.on .a{animation:up .55s forwards}
+.sl.on .a:nth-child(2){animation-delay:.12s}.sl.on .a:nth-child(3){animation-delay:.3s}.sl.on .a:nth-child(4){animation-delay:.5s}.sl.on .a:nth-child(5){animation-delay:.7s}.sl.on .a:nth-child(6){animation-delay:.9s}
+.st > *{opacity:0;transform:translateY(10px)}
+.sl.on .st > *{animation:up .5s forwards}
+.sl.on .st > *:nth-child(1){animation-delay:.5s}.sl.on .st > *:nth-child(2){animation-delay:1s}.sl.on .st > *:nth-child(3){animation-delay:1.5s}.sl.on .st > *:nth-child(4){animation-delay:2s}.sl.on .st > *:nth-child(5){animation-delay:2.5s}.sl.on .st > *:nth-child(6){animation-delay:3s}
+@keyframes up{to{opacity:1;transform:none}}
+svg{max-width:100%;height:auto}
+.draw path,.draw line,.draw circle,.draw rect,.draw polyline{stroke-dasharray:600;stroke-dashoffset:600}
+.sl.on .draw path,.sl.on .draw line,.sl.on .draw circle,.sl.on .draw rect,.sl.on .draw polyline{animation:dr 1.6s .2s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px max(16px,env(safe-area-inset-left)) max(14px,env(safe-area-inset-bottom))}
+.nav button{font:inherit;font-weight:600;min-height:44px;min-width:110px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--surface);cursor:pointer}
+.nav button.g{background:transparent;color:var(--ink);border-color:var(--line)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav .c{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--u3);outline-offset:2px}
+.cta{display:inline-block;margin-top:6px;padding:12px 18px;border-radius:10px;background:var(--u3);color:var(--surface);text-decoration:none;font-weight:700}
+@media (prefers-reduced-motion:reduce){.sl,.a,.st>*{transition:none!important;animation:none!important;opacity:1;transform:none}.sl:not(.on){opacity:0}.draw *{stroke-dasharray:none!important;animation:none!important}}
+</style>
+<div class="deck">
+  <div class="top"><a href="../index.html">← Esta semana</a><div class="bar"><i></i></div><span>unos 15 min</span></div>
+  <div class="stage"><section class="sl" aria-label="Lámina 1"><div class="in"><span class="k a">Semana 17 · antes del jueves</span>
+ <svg class="a draw" viewBox="0 0 220 160" width="220" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="30" y="15" width="110" height="135" rx="6"/><line x1="50" y1="45" x2="120" y2="45"/><line x1="50" y1="65" x2="120" y2="65"/><line x1="50" y1="85" x2="100" y2="85"/><circle cx="145" cy="100" r="32" stroke="var(--u3)"/><line x1="168" y1="123" x2="200" y2="155" stroke="var(--u3)"/></svg>
+ <h1 class="a">Cómo revisa un comité</h1>
+ <p class="a muted">Once láminas, unos quince minutos.</p></div></section><section class="sl" aria-label="Lámina 2"><div class="in"><span class="k a">Un problema viejo</span>
+ <svg class="a draw" viewBox="0 0 240 130" width="240" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="20" y="40" width="200" height="80" rx="6"/><line x1="20" y1="70" x2="220" y2="70"/><line x1="105" y1="55" x2="135" y2="55"/><path d="M60 40 L70 10 L110 10 L100 40" stroke="var(--ac)"/><path d="M120 40 L135 14 L170 18 L160 40" stroke="var(--ac)"/></svg>
+ <h2 class="a">Los estudios cuyo resultado «no salió» se quedan en el cajón</h2>
+ <p class="a">Si solo se publica lo que confirma lo esperado, las revisiones de la literatura terminan exagerando los efectos. Y quien investiga siente la tentación de buscar el resultado «bonito».</p></div></section><section class="sl" aria-label="Lámina 3"><div class="in"><span class="k a">Una idea</span>
+ <h2 class="a">Decidir antes de ver los resultados</h2>
+ <div class="tl st"><div><span class="d">1</span>Escribes la pregunta y el método</div><div class="hot"><span class="d">2</span>Alguien lo revisa: <b>aquí estamos</b></div><div><span class="d">3</span>Te lo aceptan «en principio»</div><div><span class="d">4</span>Recoges los datos</div><div><span class="d">5</span>Se publica, salga lo que salga</div></div>
+ <p class="a muted small">Desde 2013, cientos de revistas aceptan artículos así. Se llaman informes registrados.</p></div></section><section class="sl" aria-label="Lámina 4"><div class="in"><span class="k a">¿Te suena?</span>
+ <h2 class="a">El Comité de Bioética hace algo parecido</h2>
+ <p class="a">Solo revisa proyectos que todavía no empiezan. Juzga el plan, no lo que encontraste. Tu protocolo congelado está justo en ese punto.</p></div></section><section class="sl" aria-label="Lámina 5"><div class="in"><span class="k a">Las cuatro preguntas de quien revisa</span>
+ <div class="grid2 st"><div class="card"><span class="n">1</span><br><b>Pertinencia.</b> ¿El objetivo es congruente y se puede cumplir en el plazo?</div><div class="card"><span class="n">2</span><br><b>Pertinencia.</b> ¿La propuesta es pertinente y está fundamentada?</div><div class="card"><span class="n">3</span><br><b>Factibilidad técnica.</b> ¿La metodología es adecuada en lo técnico, lo operativo y lo económico?</div><div class="card"><span class="n">4</span><br><b>Redacción.</b> ¿Es correcta? ¿Se integró la tabla de respuesta a revisores?</div></div>
+ <p class="a muted">A cada una se responde sí, en parte o no, con una observación.</p></div></section><section class="sl" aria-label="Lámina 6"><div class="in"><span class="k a">Apuesta antes de seguir</span>
+<h2 class="a">Un comité puede aceptar tal cual, pedir cambios menores o pedir cambios mayores. ¿Cuál crees que pone más seguido?</h2>
+<p class="a">Elige uno en tu cabeza. La siguiente lámina te dice.</p></div></section><section class="sl" aria-label="Lámina 7"><div class="in"><span class="k a">Tres dictámenes</span>
+ <div class="tl st"><div><span class="d">✓</span><span><b>Aceptado en principio.</b> Se ejecuta tal cual.</span></div><div><span class="d">~</span><span><b>Cambios menores.</b> Mejora sin tocar el diseño.</span></div><div><span class="d">!</span><span><b>Cambios mayores.</b> Algo impide aceptarlo todavía.</span></div></div>
+ <p class="a"><b>La apuesta:</b> lo más común es pedir cambios. «Rechazo» casi nunca aparece en un protocolo bien acompañado.</p></div></section><section class="sl" aria-label="Lámina 8"><div class="in"><span class="k a">Cómo se escribe una revisión que ayuda</span>
+ <div class="tl dots st"><div><span class="d">1</span>Lo que el protocolo intenta, en una oración y con tus palabras</div><div><span class="d">2</span>Lo mayor: una sola cosa que impide aceptarlo</div><div><span class="d">3</span>Lo menor: hasta tres mejoras</div><div><span class="d">4</span>Lo que te gustó y te quieres robar</div></div></div></section><section class="sl" aria-label="Lámina 9"><div class="in"><span class="k a">Se comenta el texto, no a la persona</span>
+ <div class="vs a"><div class="card no"><b>Así no</b>«Tu método está mal.»</div><div class="card si"><b>Así sí</b>«En el paso 3 no dice cuántas parcelas se visitan. ¿Cómo sabría quien lo ejecute cuándo parar?»</div></div>
+ <p class="a">Si no entendiste algo, dilo: «no entendí» también es una revisión útil.</p></div></section><section class="sl" aria-label="Lámina 10"><div class="in"><span class="k a">Y cuando te toca recibirla</span>
+ <h2 class="a">No se contesta en caliente</h2>
+ <p class="a">Ya la conoces: la tabla de respuesta a revisores. Qué te observaron, qué cambiaste y dónde, y si no lo cambiaste, por qué. Así responden los investigadores a una revista. El jueves la recibes de tu pareja y de mí.</p></div></section><section class="sl" aria-label="Lámina 11"><div class="in"><span class="k a">Tu predicción · anónima</span>
+ <h2 class="a">¿Qué crees que el comité le va a pedir primero al protocolo del grupo?</h2>
+ <p class="a">El jueves se proyectan todas juntas, sin nombres.</p>
+ <a class="cta a" href="../index.html">Volver a Esta semana y escribir tu predicción</a></div></section></div>
+  <div class="nav"><button id="p" class="g" type="button">Anterior</button><span class="c"></span><button id="n" type="button">Siguiente</button></div>
+</div>
+<script>
+(function(){const s=[...document.querySelectorAll('.sl')];let i=0;const bar=document.querySelector('.bar i'),c=document.querySelector('.nav .c'),p=document.getElementById('p'),n=document.getElementById('n');
+function go(k){i=Math.max(0,Math.min(s.length-1,k));s.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('prev',j<i);x.setAttribute('aria-hidden',j!==i)});bar.style.width=((i+1)/s.length*100)+'%';c.textContent=(i+1)+' / '+s.length;p.disabled=i===0;n.textContent=i===s.length-1?'Listo':'Siguiente';n.disabled=i===s.length-1;}
+p.onclick=()=>go(i-1);n.onclick=()=>go(i+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+let x0=null;document.querySelector('.stage').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+document.querySelector('.stage').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)go(i+(dx<0?1:-1));x0=null},{passive:true});
+go(0)})();
+</script>

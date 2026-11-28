@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sala del viernes · Métodos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.timer{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 16px}
+.ring{position:relative;width:min(240px,64vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring .mm{font-family:var(--f-mono);font-weight:600;font-size:clamp(2.2rem,11vw,3.4rem);line-height:1}
+.ring .ph{font-size:.82rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.steps{display:flex;gap:6px;width:100%;max-width:420px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--acc)} .steps span.done{background:var(--accs)}
+.sign{border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.02rem}
+.sign.sin{background:var(--ink);color:var(--surface)}
+.sign.critica{background:var(--accs);color:var(--acc);border:2px solid var(--acc)}
+.sign.pausa{background:var(--na);color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.three button{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.three button[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.thermo{display:flex;align-items:center;gap:14px}
+.thermo .tube{flex:1;height:22px;border-radius:11px;background:var(--na);overflow:hidden}
+.thermo .fill{height:100%;background:linear-gradient(90deg,var(--u1),var(--u2));border-radius:11px;transition:width .8s ease}
+.done-card{text-align:center;font-weight:700;font-size:1.2rem;color:var(--ok)}
+.offline{background:var(--waits);color:var(--wait);border-radius:10px;padding:8px 12px;font-size:.85rem;font-weight:600}
+body.proy .solo-tel{display:none!important}
+body.proy .wrap{max-width:1100px}
+body.proy .ring{width:min(520px,60vh)}
+body.proy .ring .mm{font-size:clamp(4rem,12vh,8rem)}
+body.proy .sign{font-size:1.6rem;justify-content:center}
+body.proy .meta-hoy{font-size:1.4rem}
+@media (prefers-reduced-motion:reduce){.thermo .fill{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script src="config.js"></script>
+<script src="curso.js"></script>
+<script src="demo.js"></script>
+<script>
+(function () {
+  const C = CURSO, sem = BARRA(), W = C.SEMANAS[sem], app = document.getElementById("app");
+  const proy = new URLSearchParams(location.search).has("proyector");
+  document.body.classList.toggle("proy", proy);
+  NAV_EST("viernes");
+  document.documentElement.dataset.u = W.unidad;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  if (!sem) { app.innerHTML = `<section class="card lead"><h1>Sala del viernes</h1><p>Abre el viernes 15 de enero a las 7:00.</p></section>`; return; }
+
+  const B = C.bloques(sem), total = B.reduce((a, b) => a + b[1], 0) * 60;
+  const meta = API.leer("meta", sem);
+  const cierre = API.leer("cierre", sem);
+  const brook = C.BROOK[(sem - 1) % C.BROOK.length];
+  const especial = sem === 16 ? "Hoy es el retiro: el temporizador marca los bloques largos de la tarde." : sem === 18 ? "Hoy el primer bloque es para tu carta de proceso." : "";
+  const SIGN = { sin: "Este bloque es sin IA.", critica: "En este bloque puedes pedirle a la IA que critique lo que escribiste. Qué cambias lo decides tú.", pausa: "Pausa. Puedes levantarte." };
+
+  app.innerHTML = `
+    <header class="hrow"><div><span class="eyebrow">Semana ${sem} · viernes ${C.fecha(W.viernes)}</span><h1>Viernes de escritura</h1></div>
+      <a class="btn ghost solo-tel" href="?semana=${sem}&proyector" style="min-height:36px;padding:6px 10px;font-size:.8rem">Modo proyector</a>
+      ${proy ? `<a class="btn ghost" href="?semana=${sem}" style="min-height:36px;padding:6px 10px;font-size:.8rem">Salir del proyector</a>` : ""}</header>
+    <p id="off" class="offline hidden" role="status">Sin señal. El temporizador sigue; tu cierre se envía cuando vuelva.</p>
+    ${especial ? `<p class="small muted">${esc(especial)}</p>` : ""}
+    <section class="card timer" aria-label="Temporizador">
+      <div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--na)" stroke-width="7"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="var(--acc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg>
+        <div class="t"><span class="ph" id="ph">Listos</span><span class="mm" id="mm" role="timer" aria-live="off">${String(B[0][1]).padStart(2, "0")}:00</span></div></div>
+      <div class="steps" aria-hidden="true">${B.map(() => "<span></span>").join("")}</div>
+      <p class="tiny muted">${B.map(b => b[0] + " " + b[1]).join(" · ")} minutos</p>
+      <div class="row solo-tel"><button type="button" id="go">Empezar (lo hace Eduardo)</button><button type="button" class="ghost" id="rst">Reiniciar</button></div>
+    </section>
+    <div class="sign sin" id="sign" role="status">${SIGN.sin}</div>
+    <section class="card">
+      <h2>Tu meta de hoy</h2>
+      <div class="solo-tel stack"><label class="sr">En una línea, qué vas a escribir hoy<input type="text" id="meta" maxlength="140" value="${esc(meta?.texto)}" placeholder="Ej.: dos párrafos de antecedentes, sin borrar"></label>
+      <button type="button" id="gm">${meta ? "Cambiar meta" : "Guardar meta"}</button><p id="gmm" class="ok-msg" aria-live="polite"></p></div>
+      ${proy ? `<p class="meta-hoy">Escribe tu meta en una línea en tu celular y luego déjalo boca abajo.</p>` : ""}
+    </section>
+    <section class="card solo-tel" id="cierre">
+      ${cierre ? `<p class="done-card">Cierre enviado</p><p class="small muted" style="text-align:center">El jueves leemos las respuestas del grupo, sin nombres.</p>` : `
+      <h2>Cierre <span class="time">2 min</span></h2>
+      <p class="small" style="font-weight:600">¿Cumpliste tu meta?</p>
+      <div class="three" role="group" aria-label="¿Cumpliste tu meta?"><button type="button" data-v="si" aria-pressed="false">Sí</button><button type="button" data-v="medias" aria-pressed="false">A medias</button><button type="button" data-v="no" aria-pressed="false">No</button></div>
+      <label>${esc(brook)}<textarea id="bq" style="min-height:64px"></textarea></label>
+      <button type="button" id="cerrar">Cerrar mi viernes</button><p id="cm" class="ok-msg" aria-live="polite"></p>`}
+    </section>
+    <section class="card"><h2>Termómetro del grupo</h2>
+      <div class="thermo"><div class="tube" role="progressbar" aria-label="Cierres del grupo" aria-valuemin="0" aria-valuemax="${DEMO.CLAVES.length}" id="tube"><div class="fill" id="fill" style="width:0"></div></div><span class="mono" id="tn"></span></div>
+      <p class="tiny muted">Sube con cada cierre. Nadie ve quién cerró.</p></section>`;
+
+  /* Temporizador compartido: la hoja guarda la hora de inicio; cada navegador calcula lo que falta. */
+  const arc = document.getElementById("arc"), mm = document.getElementById("mm"), ph = document.getElementById("ph"), sign = document.getElementById("sign");
+  const steps = [...document.querySelectorAll(".steps span")];
+  let lastPhase = -1, inicio = null;
+  const puedeIniciar = !API.real || !!API.get("llave");
+  function refresca() { return API.sesion(sem).then(s => { inicio = s.inicio || null; termo(s); }).catch(() => {}); }
+  function tick() {
+    const ini = inicio;
+    let el = ini ? Math.floor((Date.now() - ini) / 1000) : -1, i = 0, acc = 0;
+    if (el < 0) { mm.textContent = String(B[0][1]).padStart(2, "0") + ":00"; ph.textContent = "Listos"; arc.style.strokeDashoffset = 0; return; }
+    if (el >= total) { mm.textContent = "00:00"; ph.textContent = "Cierre"; arc.style.strokeDashoffset = 282.7; steps.forEach(s => s.className = "done"); sign.className = "sign pausa"; sign.textContent = "Se acabó el tiempo. Antes de irte, contesta las dos preguntas de abajo."; return; }
+    while (el >= acc + B[i][1] * 60) { acc += B[i][1] * 60; i++; }
+    const len = B[i][1] * 60, left = len - (el - acc);
+    mm.textContent = String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
+    ph.textContent = B[i][0];
+    arc.style.strokeDashoffset = (282.7 * (1 - left / len)).toFixed(1);
+    steps.forEach((s, j) => s.className = j < i ? "done" : j === i ? "on" : "");
+    if (i !== lastPhase) { lastPhase = i; const m = B[i][2] || "pausa"; sign.className = "sign " + m; sign.textContent = SIGN[m]; }
+  }
+  setInterval(tick, 1000); refresca().then(tick); setInterval(refresca, 15000);
+  const go = document.getElementById("go");
+  const fija = v => { inicio = v; lastPhase = -1; if (API.real) API.enviar("inicio", { id: sem, inicio: v || "" }); else API.set("inicio:" + sem, v); tick(); };
+  if (go) { if (!puedeIniciar) go.parentElement.classList.add("hidden"); go.onclick = () => fija(Date.now()); document.getElementById("rst").onclick = () => fija(null); }
+
+  /* Meta */
+  const gm = document.getElementById("gm");
+  if (gm) gm.onclick = () => { const v = document.getElementById("meta").value.trim(), m = document.getElementById("gmm");
+    if (!v) { m.style.color = "var(--alert)"; m.textContent = "Escribe tu meta en una línea."; return; }
+    API.enviar("meta", { id: sem, texto: v }).then(r => { m.style.color = ""; m.textContent = r.enCola ? "Guardada en este teléfono; se envía al volver la señal." : "Guardada."; gm.textContent = "Cambiar meta"; }); };
+
+  /* Cierre */
+  const bs = [...document.querySelectorAll(".three button")];
+  bs.forEach(b => b.onclick = () => { bs.forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); });
+  const cerrar = document.getElementById("cerrar");
+  if (cerrar) cerrar.onclick = () => {
+    const v = bs.find(b => b.getAttribute("aria-pressed") === "true"), m = document.getElementById("cm");
+    if (!v) { m.style.color = "var(--alert)"; m.textContent = "Elige sí, a medias o no."; return; }
+    API.enviar("cierre", { id: sem, cumpli: v.dataset.v, respuesta: document.getElementById("bq").value.trim(), pregunta: brook }).then(() => {
+      document.getElementById("cierre").innerHTML = `<p class="done-card">Cierre enviado</p><p class="small muted" style="text-align:center">El jueves leemos las respuestas del grupo, sin nombres.</p>`; refresca();
+    });
+  };
+
+  /* Termómetro: cierres del grupo (ficticios) más el tuyo */
+  function termo(s) {
+    const N = s.total || 1, n = Math.min(N, s.cierres);
+    document.getElementById("fill").style.width = (100 * n / N) + "%";
+    document.getElementById("tube").setAttribute("aria-valuenow", n);
+    document.getElementById("tn").textContent = n + " de " + N;
+  }
+
+  const off = document.getElementById("off");
+  const net = () => off.classList.toggle("hidden", navigator.onLine);
+  addEventListener("online", net); addEventListener("offline", net); net();
+})();
+</script>
+</body>
+</html>

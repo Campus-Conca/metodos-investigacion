@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mapa del curso de Métodos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: de lo general a lo particular. Meta del curso, línea de 18 semanas con dos carriles, tres unidades con objetivos y contenidos, y lo que atraviesa todo */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#17211d; --muted:#5b6862; --line:#d6ddd8;
+  --u1:#1f6f6a; --u1s:#dcefed; --u2:#8a5a12; --u2s:#f5e8d2; --u3:#4b4f9a; --u3s:#e4e5f5;
+  --vac:#e7ebe8;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111816; --surface:#18211e; --ink:#e4ebe7; --muted:#9aa8a1; --line:#2c3833;
+  --u1:#5cc0b8; --u1s:#1d3634; --u2:#e2a84a; --u2s:#3a2d16; --u3:#a3a7ee; --u3s:#262849; --vac:#242e2a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111816; --surface:#18211e; --ink:#e4ebe7; --muted:#9aa8a1; --line:#2c3833;
+  --u1:#5cc0b8; --u1s:#1d3634; --u2:#e2a84a; --u2s:#3a2d16; --u3:#a3a7ee; --u3s:#262849; --vac:#242e2a; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:1.75rem}
+h2{font-size:1.1rem}
+h3{font-size:1rem}
+p{margin:0}
+.eyebrow{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.goal{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.goal .big{font-size:1.25rem;font-weight:600;max-width:60ch}
+.two{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.prod{border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:4px;background:var(--bg)}
+.prod b{font-size:.95rem}
+/* línea del tiempo */
+.tl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tl{display:grid;grid-template-columns:120px repeat(20,minmax(34px,1fr));gap:3px;min-width:860px;align-items:stretch}
+.tl .lab{font-size:.78rem;font-weight:600;color:var(--muted);display:flex;align-items:center}
+.wk{font-family:var(--f-mono);font-size:.7rem;text-align:center;color:var(--muted)}
+.ub{border-radius:6px;padding:4px 6px;font-size:.75rem;font-weight:600;color:var(--surface)}
+.ub.u1{background:var(--u1)}.ub.u2{background:var(--u2)}.ub.u3{background:var(--u3)}
+.vac{background:var(--vac);border-radius:6px;font-size:.7rem;color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.seg{border-radius:6px;padding:4px 6px;font-size:.74rem;line-height:1.25;display:flex;align-items:center}
+.seg.u1{background:var(--u1s)}.seg.u2{background:var(--u2s)}.seg.u3{background:var(--u3s)}
+.dot{display:flex;align-items:center;justify-content:center}
+.dot span{width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);font-family:var(--f-mono);font-size:.7rem;font-weight:600;display:flex;align-items:center;justify-content:center}
+.dot.c span{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.dot.s span{border-radius:4px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--ink);border-radius:50%;vertical-align:-2px;margin-right:4px}
+.legend i.c{border-style:dashed;border-color:var(--muted)}
+.legend i.s{border-radius:3px}
+/* unidades */
+.units{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:900px){.units{grid-template-columns:repeat(3,1fr)}}
+.unit{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.unit.u1{--c:var(--u1);--cs:var(--u1s)}.unit.u2{--c:var(--u2);--cs:var(--u2s)}.unit.u3{--c:var(--u3);--cs:var(--u3s)}
+.unit .q{font-weight:600;font-size:1.02rem}
+.unit .tag{font-family:var(--f-mono);font-size:.75rem;color:var(--c);font-weight:600}
+.unit ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.88rem}
+.box{background:var(--cs);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+/* transversales */
+.trans{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:720px){.trans{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.trans{grid-template-columns:repeat(4,1fr)}}
+.tcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.ladder{display:flex;flex-direction:column;gap:6px}
+.step{display:flex;gap:8px;align-items:baseline;font-size:.86rem}
+.step .n{font-family:var(--f-mono);font-weight:600;min-width:52px;color:var(--muted)}
+
+.wrap{max-width:900px}
+.promise{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:720px){.promise{grid-template-columns:repeat(3,1fr)}}
+.pq{background:var(--bg);border-radius:10px;padding:12px 14px;font-weight:600;font-size:.98rem}
+.skills{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:640px){.skills{grid-template-columns:1fr 1fr}}
+.sk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.92rem}
+.sk b{display:block;font-size:.98rem}
+.days{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:640px){.days{grid-template-columns:1fr 1fr}}
+.day{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.pact{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+details summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:10px}
+td,th{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.seg.fw{background:var(--u3s)}
+.seg.ret{background:var(--ink);color:var(--surface);font-weight:600;font-size:.6rem;padding:4px 2px;justify-content:center}
+</style>
+
+<div class="wrap">
+  <a class="volver" href="index.html" style="font-size:.86rem;color:inherit;opacity:.8;text-underline-offset:3px">← Volver a «Esta semana»</a>
+  <header style="display:flex;flex-direction:column;gap:6px">
+    <span class="eyebrow">Métodos de investigación · PAS-UAQ · 14 de enero a 28 de mayo de 2027</span>
+    <h1>El curso de un vistazo</h1>
+    <p class="muted small">Se lee en dos minutos.</p>
+  </header>
+
+  <section class="goal">
+    <span class="eyebrow">Para qué sirve el curso</span>
+    <p class="big">Al terminar vas a poder responder tres preguntas.</p>
+    <div class="promise">
+      <div class="pq">¿Cómo averiguo algo que nadie sabe todavía, sin hacerle daño a nadie?</div>
+      <div class="pq">¿Cómo escribo un plan que otra persona pueda ejecutar sin preguntarme?</div>
+      <div class="pq">¿Cómo le cuento lo que encontré a quien le importa?</div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>Las cinco habilidades</h2>
+    <div class="skills">
+      <div class="sk"><b>Preguntar bien</b>Convertir una inquietud en una pregunta que se pueda responder.</div>
+      <div class="sk"><b>Pedir permiso y escuchar</b>Entrar a una comunidad y oír lo que no esperabas.</div>
+      <div class="sk"><b>Escribir para que otro ejecute</b>Un plan que alguien siga sin preguntarte.</div>
+      <div class="sk"><b>Verificar</b>Fuentes, datos y lo que te dice una IA.</div>
+      <div class="sk"><b>Contar a quien le importa</b>El mismo hallazgo, para públicos distintos.</div>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>Una semana</h2>
+    <div class="days">
+      <div class="day" style="--c:var(--u1)"><span class="eyebrow">Jueves</span><b>Trabajamos el proyecto del valle de Concá</b>y luego aplicas el mismo paso a tu protocolo.</div>
+      <div class="day" style="--c:var(--u3)"><span class="eyebrow">Viernes</span><b>Escribimos en el salón, cada quien lo suyo:</b>tu meta, dos bloques de escritura (el primero sin IA) y un cierre de dos preguntas.</div>
+    </div>
+    <p class="small muted">Fuera de clase, una sola cosa por semana: algo corto para leer o ver, o una entrega. Algunas semanas, nada.</p>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <h2>El semestre</h2>
+    <div class="tl-wrap">
+      <div class="tl" id="tl"></div>
+      <div class="legend"><span><i></i>Entrega de tu protocolo</span><span><i class="s"></i>Alguien pone a prueba tu trabajo, en clase</span></div>
+    </div>
+  </section>
+
+  <section class="goal">
+    <span class="eyebrow">Cómo se evalúa, en cinco líneas</span>
+    <ol class="pact">
+      <li>Aquí no hay números durante el semestre: cada parte de tu protocolo recibe «bien» o «aún no».</li>
+      <li>Lo que está «aún no» se corrige y vuelve; cuenta tu última versión.</li>
+      <li>Si completas el suelo, apruebas. El suelo es: tus seis entregas, los tres peldaños, las tres conferencias, tu parte del trabajo de campo y la carta de proceso.</li>
+      <li>Desde hoy sabes qué evidencia corresponde a cada calificación.</li>
+      <li>Tienes dos prórrogas de 72 horas, sin dar explicaciones.</li>
+    </ol>
+    <details><summary>Ver el mapa del número</summary>
+      <table>
+        <tr><th>Franja</th><th>Qué muestra tu evidencia</th></tr>
+        <tr><td>10</td><td>Suelo completo, los 12 criterios en «bien» (el 5 solo si tu estudio lleva hipótesis), respuestas a revisores que muestran cambios reales y tu meta con su evidencia.</td></tr>
+        <tr><td>9</td><td>Suelo completo, diez u once criterios en «bien», incluidos la pregunta, la metodología y la ética.</td></tr>
+        <tr><td>8</td><td>Suelo completo, con la pregunta, la metodología o la ética todavía en «aún no».</td></tr>
+        <tr><td>6 a 7</td><td>Suelo completo, con varias entregas que nunca salieron de su primera versión.</td></tr>
+        <tr><td>No acreditado</td><td>Suelo incompleto. Hay una segunda vuelta para completarlo.</td></tr>
+      </table>
+    </details>
+  </section>
+</div>
+
+<script>
+(function(){
+  const tl=document.getElementById('tl');
+  const cols=[1,2,3,4,5,6,7,8,9,10,"V","V",11,12,13,14,15,16,17,18];
+  const el=(cls,txt,col,span)=>{const d=document.createElement('div');d.className=cls;d.textContent=txt;d.style.gridColumn=col+' / span '+(span||1);tl.appendChild(d);};
+  el('lab','Semana',1);cols.forEach((c,i)=>{if(c!=="V")el('wk',c,i+2);});
+  el('lab','El valle',1);el('ub u1','Preguntar y salir al campo',2,7);el('ub u2','Análisis',9,3);
+  const v=document.createElement('div');v.className='vac';v.textContent='Vacaciones';v.style.gridColumn='12 / span 2';v.style.gridRow='2 / span 2';tl.appendChild(v);
+  el('ub u3','Informe y devolución',14,5);el('seg ret','Retiro',19,1);el('ub u3','Cierre',20,2);
+  el('lab','Tu protocolo',1);
+  const ent={3:1,6:2,8:3,10:4,13:5,15:6};const step=[4,10,17];
+  cols.forEach((c,i)=>{if(c==="V")return;const d=document.createElement('div');d.style.gridColumn=(i+2)+'';d.style.display='flex';d.style.gap='2px';d.style.justifyContent='center';d.style.alignItems='center';d.style.flexWrap='wrap';
+    if(ent[c]){d.innerHTML+='<div class="dot"><span title="Entrega '+ent[c]+'">E'+ent[c]+'</span></div>';}
+    if(step.includes(c)){d.innerHTML+='<div class="dot s"><span title="Prueba en clase">P</span></div>';}
+    tl.appendChild(d);});
+})();
+</script>

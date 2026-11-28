@@ -1,0 +1,115 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'><meta name="robots" content="noindex"><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Antes de ir al campo</title>
+<link rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;600;700&family=Patrick+Hand&display=swap'>
+<style>
+:root{--paper:#F4EDD8;--ink:#15120c;--acc:#426825;--acc-d:#8cc152}
+*{box-sizing:border-box}
+body{margin:0;background:#2a2620;color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif}
+.strip{max-width:720px;margin:0 auto;background:var(--paper);padding:20px max(16px,env(safe-area-inset-left,0px)) 40px;display:flex;flex-direction:column;gap:18px;min-height:100vh}
+.cover{border:5px solid var(--ink);padding:26px 20px;display:flex;flex-direction:column;gap:10px;background:var(--ink);color:var(--paper)}
+.cover .ey{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.cover h1{font-family:'Fraunces',serif;font-weight:900;font-size:2.1rem;line-height:1.05;margin:0}
+.cover p{margin:0;opacity:.85}
+.row{display:grid;gap:14px}
+.row.c2{grid-template-columns:1fr 1fr}
+.p{position:relative;border:4px solid var(--ink);background:var(--paper);overflow:hidden}
+.p svg{display:block;width:100%;height:auto}
+.cap{position:absolute;background:var(--paper);border:3px solid var(--ink);padding:6px 10px;font-family:'Fraunces',serif;font-weight:700;font-size:.95rem;line-height:1.25;max-width:78%}
+.cap.tl{top:8px;left:8px} .cap.br{bottom:8px;right:8px} .cap.bl{bottom:8px;left:8px} .cap.tr{top:8px;right:8px}
+.cap.acc{background:var(--acc);color:var(--paper)}
+.bub{position:absolute;background:#fff;border:2.5px solid var(--ink);border-radius:18px 22px 20px 16px;padding:7px 12px;font-family:'Patrick Hand','Instrument Sans',cursive;font-size:1.08rem;line-height:1.2;max-width:62%}
+.bub::after{content:'';position:absolute;bottom:-14px;width:18px;height:16px;background:#fff;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:skewX(-35deg)}
+.bub.l::after{left:22px} .bub.r::after{right:22px;transform:skewX(35deg);border-right:none;border-left:2.5px solid var(--ink)}
+.bub.n::after{display:none}
+.bub.think{border-radius:50%;padding:12px 18px;font-style:italic}
+.moral{border:5px solid var(--ink);background:var(--ink);color:var(--paper);padding:22px;display:flex;flex-direction:column;gap:12px}
+.moral .big{font-family:'Fraunces',serif;font-weight:900;font-size:1.45rem;line-height:1.2}
+.moral .big b{color:var(--acc)}
+.frase{border:4px solid var(--ink);padding:18px;display:flex;flex-direction:column;gap:10px;background:#fff}
+.frase h2{font-size:1.05rem;margin:0}
+.frase textarea{font:inherit;min-height:70px;border:2px solid var(--ink);border-radius:6px;padding:10px;background:var(--paper);width:100%}
+.frase button{font:inherit;font-weight:700;background:var(--ink);color:var(--paper);border:0;border-radius:6px;padding:12px;min-height:44px;cursor:pointer}
+.ok{color:var(--acc);font-weight:700;font-size:.9rem}
+.note{font-size:.78rem;opacity:.7}
+a{color:inherit}
+.credit{font-size:.75rem;opacity:.7}
+
+/* pulido 27-nov: celular sin cartelas encimadas, contraste AA */
+.art{position:relative}
+.cover .ey,.moral .big b{color:var(--acc-d,var(--acc))}
+@media (max-width:560px){
+ .row.c2{grid-template-columns:1fr}
+ .p{display:flex;flex-direction:column}
+ .p>.cap{position:static;max-width:none;border:0;padding:9px 12px;font-size:1rem}
+ .p>.cap.tl,.p>.cap.tr{order:-1;border-bottom:3px solid var(--ink)}
+ .p>.cap.bl,.p>.cap.br{order:1;border-top:3px solid var(--ink)}
+ .bub{font-size:1rem;padding:6px 10px}
+ .cover h1{font-size:1.85rem}
+}
+.pausa{border:3px dashed var(--ink);background:#fff;padding:14px 16px;font-size:1.05rem;line-height:1.4}
+.pausa b{font-family:'Fraunces',serif}
+</style></head><body><main class='strip'>
+<a href='../index.html' class='note'>← Volver a «Esta semana»</a>
+<header class='cover'><span class='ey'>Aula invertida · cómic · unos 12 minutos</span><h1>Antes de ir al campo</h1><p>Ana, Beto y un letrero junto a la acequia. Antes del jueves 11.</p></header>
+<div class='pausa'><b>Antes de empezar: tres colores.</b> <span style='display:inline-block;width:12px;height:12px;background:#2D9C8A'></span> <b>Observación:</b> lo que cualquiera vería u oiría. <span style='display:inline-block;width:12px;height:12px;background:#E8A85A'></span> <b>Inferencia:</b> lo que supones a partir de eso. <span style='display:inline-block;width:12px;height:12px;background:#C9503C'></span> <b>Juicio:</b> lo que te parece bien o mal. ¿De qué color es cada una? «La acequia lleva agua.» «El dueño ya no siembra.» Decide y sigue; la respuesta está al final.</div>
+<div class='row'>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 600 340' role='img' aria-label='El valle al amanecer, con la acequia'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><rect width='600' height='340' fill='url(#hz)' opacity='.35'/>
+<circle cx='470' cy='95' r='38' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M0 190 Q120 90 250 170 T600 140 V340 H0Z' fill='url(#h2)'/>
+<path d='M0 240 Q160 170 320 230 T600 210 V340 H0Z' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/>
+<path d='M0 300 Q200 270 600 290' stroke='#4F7A2A' stroke-width='10' fill='none'/>
+<g transform='translate(120,300) scale(0.55)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#F4EDD8' stroke='#15120c' stroke-width='3'/></g><g transform='translate(160,300) scale(0.55)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#15120c' stroke='#15120c' stroke-width='3'/></g></svg>
+</div><div class='cap tl acc'>Concá, una mañana de febrero. Ana y Beto salen a su primer recorrido.</div></figure>
+</div>
+<div class='row c2'>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 300 340' role='img' aria-label='Ana y Beto con libreta'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><rect width='300' height='340' fill='url(#h1)' opacity='.2'/>
+<g transform='translate(95,330) scale(1.2)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#F4EDD8' stroke='#15120c' stroke-width='3'/></g><g transform='translate(210,330) scale(1.2)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#15120c' stroke='#15120c' stroke-width='3'/></g><rect x='60' y='225' width='40' height='30' fill='#4F7A2A' stroke='#15120c' stroke-width='3'/></svg>
+<div class='bub r' style='top:10px;right:8px;max-width:58%'>Ya sé qué voy a preguntar.</div>
+<div class='bub l' style='top:78px;left:8px;max-width:58%'>Mejor primero miremos.</div>
+</div></figure>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 300 340' role='img' aria-label='Un joven junto a un letrero de se vende'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><path d='M0 190 Q120 90 250 170 T300 140 V340 H0Z' fill='url(#h2)'/>
+<path d='M0 240 Q160 170 320 230 T300 210 V340 H0Z' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/>
+<path d='M0 300 Q200 270 300 290' stroke='#4F7A2A' stroke-width='10' fill='none'/>
+<rect x='25' y='130' width='160' height='70' fill='#F4EDD8' stroke='#15120c' stroke-width='5'/><rect x='100' y='200' width='10' height='90' fill='#15120c'/>
+<text x='105' y='175' text-anchor='middle' font-family='Fraunces' font-weight='900' font-size='22' fill='#15120c'>SE VENDE</text>
+<g transform='translate(230,300) scale(1)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#15120c' stroke='#15120c' stroke-width='3'/><path d='M-18 -122 q18 -18 36 0 h14 v4 h-50 z' fill='#4F7A2A'/></g></svg>
+</div><div class='cap tl'>Junto a la acequia, un letrero nuevo.</div></figure>
+</div>
+<div class='row'>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 600 340' role='img' aria-label='El heredero habla con los estudiantes'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><rect width='600' height='340' fill='#15120c'/>
+<path d='M0 300 Q300 270 600 300' stroke='#4F7A2A' stroke-width='12' fill='none'/>
+<g transform='translate(420,320) scale(1.6)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#4F7A2A' stroke='#15120c' stroke-width='3'/><path d='M-18 -122 q18 -18 36 0 h14 v4 h-50 z' fill='#4F7A2A'/></g><g transform='translate(130,330) scale(1.1)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#F4EDD8' stroke='#15120c' stroke-width='3'/></g><g transform='translate(210,330) scale(1.1)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#F4EDD8' stroke='#15120c' stroke-width='3'/></g></svg>
+<div class='bub r' style='top:10px;right:10px;max-width:62%'>Era de mi abuelo. Yo vivo en Querétaro. Me ofrecen mil pesos el metro, con todo y agua.</div>
+</div></figure>
+</div>
+<div class='pausa'><b>Antes de seguir.</b> Beto tiene una opinión sobre la venta y está a punto de decirla. ¿Qué crees que hace Ana: lo deja hablar, le pregunta algo al heredero o se despiden? Decide antes de bajar.</div>
+<div class='row c2'>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 300 340' role='img' aria-label='Beto a punto de opinar'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><rect width='300' height='340' fill='url(#h2)' opacity='.3'/><g transform='translate(150,340) scale(1.7)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#15120c' stroke='#15120c' stroke-width='3'/></g></svg>
+</div><div class='cap bl'>Beto abre la boca. Ana le pisa el pie.</div></figure>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 300 340' role='img' aria-label='Ana pregunta y escucha'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><rect width='300' height='340' fill='#F4EDD8'/><g transform='translate(150,340) scale(1.7)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#F4EDD8' stroke='#15120c' stroke-width='3'/></g>
+<rect x='96' y='240' width='40' height='30' fill='#4F7A2A' stroke='#15120c' stroke-width='3'/></svg>
+<div class='bub l' style='top:12px;left:12px;max-width:80%'>¿Y si no la vendiera, quién la sembraría?</div>
+</div><div class='cap br'>El heredero: «Pues eso.»</div></figure>
+</div>
+<div class='row'>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 600 340' role='img' aria-label='Un señor pasa en bicicleta'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><rect width='600' height='340' fill='url(#hz)' opacity='.3'/>
+<path d='M0 300 Q300 270 600 300' stroke='#4F7A2A' stroke-width='10' fill='none'/>
+<g transform='translate(150,215) scale(0.85)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='#15120c' stroke='#15120c' stroke-width='3'/><path d='M-34 -118 h68 l-10 -6 h-48 z M-18 -124 q18 -22 36 0' fill='#15120c'/><circle cx='-40' cy='20' r='26' fill='none' stroke='#15120c' stroke-width='5'/><circle cx='40' cy='20' r='26' fill='none' stroke='#15120c' stroke-width='5'/><path d='M-40 20 L0 -10 L40 20 M0 -10 L-6 -30' stroke='#15120c' stroke-width='5' fill='none'/></g><g transform='translate(470,320) scale(1.2)'><circle cx='0' cy='-110' r='18' fill='#F4EDD8' stroke='#15120c' stroke-width='4'/><path d='M-26 -88 L26 -88 L34 0 L-34 0 Z' fill='url(#h1)' stroke='#15120c' stroke-width='3'/><path d='M-18 -122 q18 -18 36 0 h14 v4 h-50 z' fill='#4F7A2A'/></g></svg>
+<div class='bub l' style='top:10px;left:10px;max-width:56%'>¿Con todo y agua? Eso ya no es como antes.</div>
+</div><div class='cap br'>Nadie supo qué contestar. Ana lo anotó como pregunta.</div></figure>
+</div>
+<div class='row'>
+<figure class='p' style='margin:0'><div class='art'><svg viewBox='0 0 600 360' role='img' aria-label='Libreta con notas en tres colores'><defs><pattern id='h1' width='7' height='7' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='7' stroke='#15120c' stroke-width='2.2'/></pattern><pattern id='h2' width='5' height='5' patternUnits='userSpaceOnUse' patternTransform='rotate(-30)'><line x1='0' y1='0' x2='0' y2='5' stroke='#15120c' stroke-width='2'/></pattern><pattern id='ha' width='6' height='6' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><line x1='0' y1='0' x2='0' y2='6' stroke='#4F7A2A' stroke-width='3'/></pattern><pattern id='hz' width='9' height='9' patternUnits='userSpaceOnUse' patternTransform='rotate(0)'><line x1='0' y1='0' x2='0' y2='9' stroke='#15120c' stroke-width='1.6'/></pattern></defs><rect width='600' height='360' fill='url(#h2)' opacity='.25'/>
+<rect x='60' y='40' width='500' height='300' fill='#fff' stroke='#15120c' stroke-width='5'/>
+<line x1='80' y1='40' x2='80' y2='340' stroke='#4F7A2A' stroke-width='3'/>
+<rect x='90' y='108' width='26' height='26' fill='#2D9C8A'/><text x='130' y='130' font-family='Patrick Hand' font-size='26' fill='#15120c'>Letrero «SE VENDE» en parcela con riego.</text>
+<rect x='90' y='168' width='26' height='26' fill='#E8A85A'/><text x='130' y='190' font-family='Patrick Hand' font-size='26' fill='#15120c'>El heredero no piensa volver al valle.</text>
+<rect x='90' y='228' width='26' height='26' fill='#C9503C'/><text x='130' y='250' font-family='Patrick Hand' font-size='26' fill='#15120c'>Es una lástima que venda.</text>
+<rect x='90' y='288' width='26' height='26' fill='#2D9C8A'/><text x='130' y='310' font-family='Patrick Hand' font-size='26' fill='#15120c'>Señor en bici: «eso ya no es como antes».</text></svg>
+</div><div class='cap tl acc'>Esa noche, Ana separa lo que vio, lo que supuso y lo que opinó.</div></figure>
+</div>
+<div class='row'><div class='moral' style='background:#fff;color:var(--ink)'>
+<p style='margin:0'><span style='display:inline-block;width:14px;height:14px;background:#2D9C8A'></span> <b>Observación:</b> lo que cualquiera vería o oiría. <span style='display:inline-block;width:14px;height:14px;background:#E8A85A'></span> <b>Inferencia:</b> lo que supones a partir de eso. <span style='display:inline-block;width:14px;height:14px;background:#C9503C'></span> <b>Juicio:</b> lo que te parece bien o mal. Las dos notas del principio: «la acequia lleva agua» es observación; «el dueño ya no siembra» es inferencia, porque nadie lo dijo.</p></div></div>
+
+<section class='frase'><h2>Una frase</h2><p>Si fueras Ana, ¿qué le preguntarías al heredero? Una oración.</p>
+<a class='cta' href='../index.html' style='display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 16px;border-radius:9px;background:currentColor;text-decoration:none'><span style='color:var(--bg,#f3f5f2);font-weight:600'>Volver a Esta semana y escribir tu frase</span></a></section>
+<p class='credit'>Ana, Beto, el heredero y el señor de la bicicleta son personajes ficticios. Los consejos de campo que verás el jueves vienen de Blanco Castro y Sánchez Serrano (fichas 45 y 47 de la biblioteca del curso).</p></main></body></html>

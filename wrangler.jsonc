@@ -1,0 +1,9 @@
+{
+  // Sitio estático: Cloudflare sirve esta carpeta tal cual, sin build.
+  // Se genera con herramientas/armar-sitio/armar.py en ~/proyectos/metodos-curso.
+  "name": "metodos-investigacion",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./"
+  }
+}

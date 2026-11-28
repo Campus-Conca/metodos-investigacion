@@ -1,0 +1,74 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hablarle a tres públicos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f5f2;--s:#fff;--ink:#17211d;--mut:#5b6862;--line:#d6ddd8;--d:#1A3A2A;--dk:#F7F4E4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111816;--s:#18211e;--ink:#e4ebe7;--mut:#9aa8a1;--line:#2c3833}}
+:root[data-theme="dark"]{--bg:#111816;--s:#18211e;--ink:#e4ebe7;--mut:#9aa8a1;--line:#2c3833}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Instrument Sans',system-ui,sans-serif;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding:24px max(16px,4vw) 56px;display:flex;flex-direction:column;gap:16px}
+.player{background:var(--d);color:var(--dk);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.player .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7DC242;font-weight:700}
+.player h1{font-family:Fraunces,serif;font-weight:900;font-size:clamp(28px,6vw,42px);line-height:1.05;margin:0}
+.player svg{width:100%;height:60px}.player svg rect{fill:#E8A85A;opacity:.85}
+.player.on svg rect{animation:pulse 1.2s ease-in-out infinite alternate}
+.player svg rect:nth-child(3n){animation-delay:.3s}.player svg rect:nth-child(5n){animation-delay:.6s}
+@keyframes pulse{from{transform:scaleY(.4)}to{transform:scaleY(1)}}.player svg rect{transform-box:fill-box;transform-origin:center}
+audio{width:100%}.player p{margin:0;font-size:14px;color:rgba(247,244,228,.75)}
+.l{margin:0;background:var(--s);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+.who{display:inline-block;font-weight:700;font-size:13px;margin-right:8px;color:var(--c)}
+.who::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0}
+.card3,.card2{display:grid;gap:10px}.card3{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.card2{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card3 div,.card2 div,.cardq{border-radius:14px;padding:16px;background:var(--d);color:var(--dk);display:flex;flex-direction:column;gap:4px}
+.card3 b,.card2 b,.cardq b{font-family:Fraunces,serif;font-size:22px}.card3 b{color:#E8A85A}
+.card2 .no b{color:#E8A85A}.card2 .si b{color:#7DC242}
+.cardq ol{margin:6px 0 0;padding-left:22px;font-size:18px}
+.cta{display:inline-flex;align-items:center;min-height:48px;padding:12px 18px;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;align-self:flex-start}
+.quizp{border-radius:14px;padding:16px;background:var(--d);color:var(--dk);display:flex;flex-direction:column;gap:8px}.quizp b{font-family:Fraunces,serif;font-size:20px}
+.quizp button{font:inherit;font-size:16px;text-align:left;min-height:48px;border-radius:10px;border:2px solid rgba(247,244,228,.3);background:transparent;color:var(--dk);padding:10px 12px;cursor:pointer}.quizp button small{display:block;color:#7DC242;font-weight:700;margin-top:4px}
+.note{font-size:13px;color:var(--mut)}
+.part{font-family:Fraunces,serif;font-size:20px;margin:14px 0 0;color:var(--ink)}
+a:focus-visible,audio:focus-visible{outline:3px solid #E8A85A;outline-offset:3px}
+</style></head><body><div class="wrap">
+<section class="player" id="pl"><span class="k">Pódcast · semana 12 · unos 8 minutos</span><h1>Hablarle a tres públicos</h1>
+<svg viewBox="0 0 480 60" aria-hidden="true"><rect x="0" y="19" width="5" height="22" rx="2"/><rect x="8" y="8" width="5" height="44" rx="2"/><rect x="16" y="9" width="5" height="42" rx="2"/><rect x="24" y="22" width="5" height="16" rx="2"/><rect x="32" y="15" width="5" height="30" rx="2"/><rect x="40" y="7" width="5" height="46" rx="2"/><rect x="48" y="11" width="5" height="38" rx="2"/><rect x="56" y="6" width="5" height="48" rx="2"/><rect x="64" y="8" width="5" height="44" rx="2"/><rect x="72" y="24" width="5" height="12" rx="2"/><rect x="80" y="7" width="5" height="46" rx="2"/><rect x="88" y="26" width="5" height="8" rx="2"/><rect x="96" y="11" width="5" height="38" rx="2"/><rect x="104" y="18" width="5" height="24" rx="2"/><rect x="112" y="9" width="5" height="42" rx="2"/><rect x="120" y="19" width="5" height="22" rx="2"/><rect x="128" y="20" width="5" height="20" rx="2"/><rect x="136" y="4" width="5" height="52" rx="2"/><rect x="144" y="11" width="5" height="38" rx="2"/><rect x="152" y="9" width="5" height="42" rx="2"/><rect x="160" y="9" width="5" height="42" rx="2"/><rect x="168" y="11" width="5" height="38" rx="2"/><rect x="176" y="14" width="5" height="32" rx="2"/><rect x="184" y="6" width="5" height="48" rx="2"/><rect x="192" y="22" width="5" height="16" rx="2"/><rect x="200" y="19" width="5" height="22" rx="2"/><rect x="208" y="6" width="5" height="48" rx="2"/><rect x="216" y="22" width="5" height="16" rx="2"/><rect x="224" y="10" width="5" height="40" rx="2"/><rect x="232" y="14" width="5" height="32" rx="2"/><rect x="240" y="3" width="5" height="54" rx="2"/><rect x="248" y="26" width="5" height="8" rx="2"/><rect x="256" y="5" width="5" height="50" rx="2"/><rect x="264" y="2" width="5" height="56" rx="2"/><rect x="272" y="24" width="5" height="12" rx="2"/><rect x="280" y="21" width="5" height="18" rx="2"/><rect x="288" y="2" width="5" height="56" rx="2"/><rect x="296" y="8" width="5" height="44" rx="2"/><rect x="304" y="25" width="5" height="10" rx="2"/><rect x="312" y="17" width="5" height="26" rx="2"/><rect x="320" y="2" width="5" height="56" rx="2"/><rect x="328" y="26" width="5" height="8" rx="2"/><rect x="336" y="18" width="5" height="24" rx="2"/><rect x="344" y="11" width="5" height="38" rx="2"/><rect x="352" y="7" width="5" height="46" rx="2"/><rect x="360" y="3" width="5" height="54" rx="2"/><rect x="368" y="14" width="5" height="32" rx="2"/><rect x="376" y="4" width="5" height="52" rx="2"/><rect x="384" y="13" width="5" height="34" rx="2"/><rect x="392" y="14" width="5" height="32" rx="2"/><rect x="400" y="3" width="5" height="54" rx="2"/><rect x="408" y="8" width="5" height="44" rx="2"/><rect x="416" y="12" width="5" height="36" rx="2"/><rect x="424" y="22" width="5" height="16" rx="2"/><rect x="432" y="15" width="5" height="30" rx="2"/><rect x="440" y="23" width="5" height="14" rx="2"/><rect x="448" y="25" width="5" height="10" rx="2"/><rect x="456" y="22" width="5" height="16" rx="2"/><rect x="464" y="11" width="5" height="38" rx="2"/><rect x="472" y="20" width="5" height="20" rx="2"/></svg>
+<audio controls preload="none" src="podcast-semana-12.mp3"></audio>
+<p>Cinco partes cortas. Mientras escuchas, fíjate en qué cambia entre las tres versiones y qué se queda igual. Si el audio no carga, la conversación completa está abajo.</p></section>
+<h2 class="part">Parte 1 · La frase</h2><p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Semana 12. Mara y Joel llegaron peleados por una frase del informe.</p>
+<p class="l"><span class="who" style="--c:#E8A85A">Mara</span>Joel quiere poner «la agricultura sostiene la economía del valle».</p>
+<p class="l"><span class="who" style="--c:#7DC242">Joel</span>Es lo que salió.</p>
+<p class="l"><span class="who" style="--c:#E8A85A">Mara</span>Salió un porcentaje. «Sostiene» lo pusiste tú.</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Cualquiera de las dos va a llegar a tres personas: un productor, un heredero y alguien del cabildo. ¿Qué oye cada uno?</p>
+<p class="l"><span class="who" style="--c:#7DC242">Joel</span>El productor, cuánto le deja.</p>
+<p class="l"><span class="who" style="--c:#E8A85A">Mara</span>El heredero, si le conviene vender.</p>
+<p class="l"><span class="who" style="--c:#7DC242">Joel</span>Y el cabildo, cuánto le cuesta.</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Qué tiene que decidir, que no siempre es lo mismo que cuánto le cuesta.</p>
+<div class="card3"><div><b>Productor</b><span>«¿Y eso qué me deja a mí?»</span></div><div><b>Heredero</b><span>«¿Qué tiene que ver con vender?»</span></div><div><b>Cabildo</b><span>«¿Qué tengo que decidir?»</span></div></div><h2 class="part">Parte 2 · Un número, tres escalas</h2><p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Supongan que de cada 100 pesos que gasta una parcela, 55 se quedan en el valle. El número es el mismo para los tres; lo que cambia es la escala con que se cuenta. Los números de este episodio son inventados. Un juego: pausa después de cada versión y apuesta para quién es.</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Uno: «De cada 100 pesos que usted gasta en su parcela, aquí se quedan 40; en el valle, en promedio, 55».</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Dos: «Si el municipio compra fuera un apoyo de insumos de un millón de pesos, en el valle se queda casi nada; si lo compra aquí, se quedarían unos 550 mil. Es lo que dicen 23 cuestionarios».</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Tres: «Cuando tu papá siembra, más o menos la mitad de lo que gasta se queda con gente de aquí».</p>
+<div class="quizp"><b>¿Para quién es cada versión? Apuesta y toca para ver</b><button type="button" data-a="El productor: su dato junto al del valle.">Uno · «aquí se quedan 40; el promedio es 55»</button><button type="button" data-a="El cabildo: un presupuesto, de dónde sale el dato y cuántos casos.">Dos · «si el municipio compra fuera un apoyo de un millón…»</button><button type="button" data-a="El heredero: lo que hace su familia, sin regaño.">Tres · «cuando tu papá siembra…»</button></div><p class="l"><span class="who" style="--c:#7DC242">Joel</span>El uno, productor. El dos, cabildo. El tres… ¿también productor?</p>
+<p class="l"><span class="who" style="--c:#E8A85A">Mara</span>Dice «tu papá». Es para el hijo.</p>
+<p class="l"><span class="who" style="--c:#7DC242">Joel</span>¿Y por qué no le hablas al hijo de su parcela, si va a ser suya?</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Porque muchas veces todavía no la siente suya, o ya decidió venderla. Lo que sí conoce es a su papá sembrando. Por eso esa versión empieza ahí.</p>
+<h2 class="part">Parte 3 · ¿Es manipular?</h2><p class="l"><span class="who" style="--c:#E8A85A">Mara</span>Entonces, ¿le decimos a cada uno algo distinto? Eso suena a manipular.</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Algo de eso hay, y por eso el número tiene que ser el mismo en las tres versiones. Lo que cambia es por dónde empiezo: al cabildo, por la decisión que le toca; al productor, por su parcela. Si en una versión el número sube, ya no estoy comunicando, estoy vendiendo.</p>
+<p class="l"><span class="who" style="--c:#7DC242">Joel</span>¿Y quién revisa que sea el mismo?</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Ustedes, con el informe técnico. Es la fuente de las tres versiones, aunque nadie del valle lo vaya a leer completo. Por eso esta semana se escribe primero el informe.</p>
+<p class="l"><span class="who" style="--c:#7DC242">Joel</span>¿Y qué pasa si el cabildo toma el número y lo usa para otra cosa?</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Puede pasar. Por eso su versión lleva de dónde salió y cuántos son: si lo usan para otra cosa, por lo menos alguien lo puede revisar.</p>
+<h2 class="part">Parte 4 · Tres preguntas</h2><p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Para preparar cada versión sirven tres preguntas: ¿qué le importa?, ¿qué sabe ya?, ¿qué puede hacer con esto mañana?</p>
+<div class="cardq"><b>Antes de hablarle a alguien</b><ol><li>¿Qué le importa?</li><li>¿Qué sabe ya?</li><li>¿Qué puede hacer con esto mañana?</li></ol></div><p class="l"><span class="who" style="--c:#E8A85A">Mara</span>Con el heredero no sé. No le importa el gasto de la parcela; le importa si vende.</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Sabe cuánto le ofrecen por el metro cuadrado. Lo que quizá no sabe es qué pierde el valle cuando una parcela deja de sembrar: el dinero que se quedaba circulando entre vecinos.</p>
+<p class="l"><span class="who" style="--c:#7DC242">Joel</span>Eso suena a endulzarle el dato.</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>No necesariamente. En estudios sobre cómo comunicar la conservación de tierras aparece algo que conviene saber: los mensajes con un solo argumento, solo dinero o solo medio ambiente, convencen poco, y a veces alejan a quien todavía no decide. Si le dices a alguien que está pensando vender «conservar es lo correcto», oye un regaño. Funciona mejor el contacto en persona, que la información llegue de vecino a vecino, devolverle lo que se midió en su propia parcela y hablar de lo que se deja a los hijos.</p>
+<div class="card2"><div class="no"><b>Aleja</b><span>Un solo argumento · el regaño · un promedio que no es de su parcela</span></div><div class="si"><b>Acerca</b><span>En persona · de vecino a vecino · su propio dato de vuelta · lo que se deja a los hijos</span></div></div><p class="l"><span class="who" style="--c:#7DC242">Joel</span>Eso último sí es endulzar.</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Puede ser. Es una de las cosas que no tengo resueltas.</p>
+<h2 class="part">Parte 5 · Lo que no se dice</h2><p class="l"><span class="who" style="--c:#E8A85A">Mara</span>¿Hay cosas que le dirías al cabildo y no al productor?</p>
+<p class="l"><span class="who" style="--c:#2D9C8A">Eduardo</span>Sí, y no siempre sé si es por cuidado. Contéstenla ustedes en una frase antes del jueves.</p>
+
+<a class="cta" href="../index.html">Volver a Esta semana y escribir tu frase</a>
+<p class="note">Mara y Joel son personajes inventados del cómic de la semana 11.</p>
+</div>
+<script>(function(){const a=document.querySelector('audio'),p=document.getElementById('pl');a.addEventListener('play',()=>p.classList.add('on'));a.addEventListener('pause',()=>p.classList.remove('on'));a.addEventListener('ended',()=>p.classList.remove('on'));document.querySelectorAll('.quizp button').forEach(b=>b.addEventListener('click',()=>{if(b.querySelector('small'))return;const s=document.createElement('small');s.textContent=b.dataset.a;b.appendChild(s);}));})();</script>
+</body></html>

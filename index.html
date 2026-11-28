@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Esta semana · Métodos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<style>
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vote button{background:var(--bg);color:var(--ink);border:2px solid var(--line);font-size:1rem;padding:14px}
+.vote button[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+ol.q3{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-weight:600}
+.piece{display:flex;gap:14px;align-items:center;background:var(--accs);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}
+.piece .ic{width:48px;height:48px;border-radius:12px;background:var(--acc);color:var(--surface);display:flex;align-items:center;justify-content:center;flex:none}
+.piece b{display:block}
+.frases{display:flex;flex-direction:column;gap:8px}
+.frase{background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.frase button{min-height:32px;padding:4px 10px;font-size:.8rem;background:transparent;color:var(--ink);border-color:var(--line)}
+.frase button[aria-pressed=true]{background:var(--accs);border-color:var(--acc)}
+.asi{display:grid;gap:8px}
+.asi div{border-radius:10px;padding:10px;font-size:.88rem}
+.asi .no{background:var(--alerts)} .asi .si{background:var(--oks)}
+.cot{display:flex;flex-direction:column;gap:6px;font-size:.88rem;background:var(--bg);border-radius:10px;padding:12px}
+.cot li{list-style:none;display:flex;gap:8px}
+.cot ul{margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.crits{display:flex;flex-direction:column;gap:6px}
+.crit{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:.9rem}
+.grid14 td,.grid14 th{text-align:center;padding:4px} .grid14 td:first-child,.grid14 th:first-child{text-align:left}
+.lvl{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.lvl label{font-weight:400;font-size:.78rem;flex-direction:column;align-items:center;text-align:center;gap:2px;background:var(--bg);border-radius:8px;padding:6px 2px}
+.lvl input{accent-color:var(--acc)}
+.devo{border-left:4px solid var(--acc);padding:6px 0 6px 12px;display:flex;flex-direction:column;gap:4px}
+.range{display:flex;gap:10px;align-items:center}
+.range input{flex:1;accent-color:var(--acc)}
+.hero .portada{display:block;width:calc(100% + 32px);max-width:none;margin:-16px -16px 2px;aspect-ratio:16/9;object-fit:cover;border-radius:0 13px 0 0}
+.range output{font-family:var(--f-mono);font-weight:600;font-size:1.2rem;min-width:56px;text-align:right}
+</style>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<script src="config.js"></script>
+<script src="curso.js"></script>
+<script src="demo.js"></script>
+<script>
+(function () {
+  const C = CURSO, sem = BARRA(), W = C.SEMANAS[sem], app = document.getElementById("app");
+  document.documentElement.dataset.u = W.unidad;
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ICON = {
+    "cómic": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h9"/></svg>',
+    "pódcast": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    "presentación": '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8l4 2-4 2z" fill="currentColor"/><path d="M12 16v4M8 20h8"/></svg>'
+  };
+
+  /* ---------- Puerta con clave ---------- */
+  function puerta() {
+    app.innerHTML = `<div class="gate"><form class="card" id="gate">
+      <span class="eyebrow">Métodos de investigación</span><h1>Entra con tu clave</h1>
+      <p class="muted small">Es la que te dimos en papel. Este dispositivo la recordará.</p>
+      <label>Tu clave<input type="text" id="k" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="palabra-00"></label>
+      <button type="submit">Entrar</button>
+      <p class="tiny muted ${API.real ? "hidden" : ""}">Prototipo: prueba con <span class="mono">pitaya-42</span>, <span class="mono">huizache-64</span> o cualquiera de la lista del tablero.</p>
+      <p id="gerr" class="tiny" style="color:var(--alert)" aria-live="polite"></p></form></div>`;
+    document.getElementById("gate").addEventListener("submit", ev => {
+      ev.preventDefault();
+      const k = document.getElementById("k").value.trim().toLowerCase().replace("í", "i");
+      API.entrar(k).then(ok => { if (!ok) { document.getElementById("gerr").textContent = "Esa clave no está en la lista. Revisa el papel o pregúntale a Eduardo."; return; } pinta(); })
+        .catch(() => { document.getElementById("gerr").textContent = "No hay conexión. Intenta en un momento."; });
+    });
+  }
+
+  /* ---------- Antes del jueves ---------- */
+  function antes(A) {
+    if (sem <= 1) {
+      // Semana 0: la tarjeta completa. Semana 1: si ya mandó, solo la confirmación; si no, lo que falta, sin repetir la promesa.
+      if (API.leer("semana0")) return `<section class="card"><div class="hrow"><h2>Antes del jueves</h2><span class="pill ok">listo</span></div>
+        <p class="small">Ya llegaron tu voto del trato y tu «¿qué es investigar?». El jueves ves qué votó el grupo.</p></section>`;
+      const forma = `<p><b>Un trato:</b> te doy un 10 ahora mismo a cambio de no volver nunca al salón. ¿Aceptas? Es anónimo.</p>
+      <div class="vote" role="group" aria-label="Tu voto"><button type="button" data-v="si" aria-pressed="false">Sí, acepto</button><button type="button" data-v="no" aria-pressed="false">No, gracias</button></div>
+      <label>¿Por qué? Una línea.<input type="text" id="porque" maxlength="160"></label>
+      <label>¿Qué es investigar? Tres o cuatro líneas, sin buscar nada.<span class="hint">Si te atoras: ¿cómo averiguaste lo último que quisiste saber? Un celular, un síntoma, un chisme. Va con tu clave y la relees en mayo.</span><textarea id="inv"></textarea></label>
+      <button type="button" id="s0">Enviar</button><p id="s0m" class="ok-msg" aria-live="polite"></p>`;
+      if (sem === 1) return `<section class="card"><div class="hrow"><h2>Antes del jueves</h2><span class="time">5 min</span></div>${forma}</section>`;
+      return `<section class="card">
+      <div class="hrow"><h2>Antes del jueves</h2><span class="time">10 min · opcional</span></div>
+      <p>Al terminar vas a poder responder esto:</p>
+      <ol class="q3"><li>¿Cómo averiguo algo que nadie sabe todavía, sin hacerle daño a nadie?</li><li>¿Cómo escribo un plan que otra persona pueda ejecutar sin preguntarme?</li><li>¿Cómo le cuento lo que encontré a quien le importa?</li></ol>
+      ${forma}</section>`;
+    }
+    const I = W.invertida; if (!I) return "";
+    const [fmt, titulo, mec, consigna] = I, nn = String(sem).padStart(2, "0");
+    const previa = API.leer("invertida", sem);
+    const cuerpo = mec === "una frase" ? `
+      <label>${esc(consigna)}<input type="text" id="fr" maxlength="200" value="${esc(previa?.texto)}"></label>
+      <input type="text" id="np" maxlength="30" aria-label="Tu nombre de pila" placeholder="Tu nombre de pila" value="${esc(API.get("nombre") || "")}">
+      <button type="button" id="pub">${previa ? "Cambiar mi frase" : "Publicar"}</button>
+      <div id="otras" class="frases ${previa ? "" : "hidden"}"></div>
+      <p class="tiny muted">Va con tu nombre de pila y se proyecta al inicio del jueves.</p>` : `
+      <p class="small"><b>${esc(consigna)}</b></p>
+      <div class="range"><input type="range" id="pr" min="0" max="100" value="${previa?.valor ?? 50}" aria-label="Tu predicción"><output id="pro">$${previa?.valor ?? 50}</output></div>
+      <button type="button" id="pub">${previa ? "Cambiar mi predicción" : "Guardar mi predicción"}</button>
+      <p class="tiny muted">Es anónima. El jueves se ve la distribución del grupo antes de abrir el sobre.</p>`;
+    return `<section class="card"><div class="hrow"><h2>Antes del jueves</h2><span class="time">15 min</span></div>
+      <a class="piece" href="semana-${nn}/aula-invertida.html"><span class="ic">${ICON[fmt]}</span><span><b>${esc(titulo)}</b><span class="small muted">${fmt === "presentación" ? "Una presentación. Ábrela" : "Un " + esc(fmt) + ". Ábrelo"} cuando quieras antes del jueves.</span></span></a>
+      ${cuerpo}<p id="pubm" class="ok-msg" aria-live="polite"></p></section>`;
+  }
+
+  /* ---------- Tu entrega ---------- */
+  function entrega(A) {
+    const E = W.entrega ? C.ENTREGAS[W.entrega - 1] : null;
+    const reint = Object.entries(A.criterios).filter(([, s]) => s.est === "aun");
+    let h = "";
+    if (E) {
+      const prev = API.leer("entrega", E.n);
+      h += `<section class="card lead"><div class="hrow"><h2>Tu entrega · ${E.n}. ${esc(E.nombre)}</h2><span class="time">cierra dom ${C.fecha(E.cierra)} · 23:59</span></div>
+        <p>${esc(E.pide)}</p>
+        <details><summary>Así no / así sí</summary><div class="asi"><div class="no"><b>Así no.</b> ${esc(E.asi[0])}</div><div class="si"><b>Así sí.</b> ${esc(E.asi[1])}</div></div></details>
+        <form id="fe" class="stack">${E.campos.map(([t, h], i) => `<label>${esc(t)}<span class="hint">${esc(h)}</span><textarea name="c${i}">${esc(prev?.campos?.[i])}</textarea></label>`).join("")}
+        ${E.auto ? `<fieldset class="stack auto"><legend>Antes de enviar, revísalo tú. Marca lo que ya cumple.</legend>${E.auto.map((q, i) => `<label class="check"><input type="checkbox" name="a${i}" ${prev?.auto?.[i] ? "checked" : ""}><span>${esc(q)}</span></label>`).join("")}</fieldset>` : ""}
+        <label class="check"><input type="checkbox" name="ia" ${prev?.ia ? "checked" : ""}><span>Usé IA en esta entrega</span></label>
+        <label>¿Cómo la usaste? Una línea<span class="hint">Decirlo no cambia tu evaluación.</span><input type="text" name="ial" value="${esc(prev?.ial)}"></label>
+        <label>¿Sobre qué quieres que te respondan?<input type="text" name="sobre" value="${esc(prev?.sobre)}"></label>
+        <button type="submit">${prev ? "Reenviar" : "Enviar"}</button></form><div id="cot"></div></section>`;
+    } else if (reint.length && (sem === 16 || sem === 17)) {
+      h += `<section class="card"><h2>Tu entrega</h2><p class="empty">Tu protocolo quedó congelado el viernes 14. Te quedan ${reint.length} ${reint.length === 1 ? "criterio" : "criterios"} en «aún no»: el último reintento abre la semana 18 y cierra el miércoles 26 de mayo.</p></section>`;
+    } else if (reint.length) {
+      const [c, s] = reint[0], e = C.ENTREGAS[s.entrega - 1];
+      const plegado = !!W.invertida;
+      h += `<section class="card lead"><div class="hrow"><h2>Tu entrega · ${W.ultimoReintento ? "último reintento" : "reintento"}</h2>${W.ultimoReintento ? `<span class="time">cierra mié ${C.fecha(W.ultimoReintento)} · 23:59</span>` : `<span class="pill wait">aún no · intento ${s.intentos}</span>`}</div>
+        ${plegado ? `<p class="small">Tienes un criterio por corregir. Esta semana ya hay aula invertida: si no te da tiempo, el reintento espera a la próxima.</p><details><summary>Abrir el reintento</summary><div class="stack">` : ""}
+        <p>Criterio ${c}, <b>${esc(C.CRITERIOS[c - 1][0])}</b>, de la Entrega ${e.n}. ${esc(C.CRITERIOS[c - 1][1])}</p>
+        <form id="fr2" class="stack"><label>Tu nueva versión<textarea name="v"></textarea></label>
+        <label>Respuesta a revisores<span class="hint">Qué cambiaste, qué decidiste no cambiar y por qué.</span><textarea name="r"></textarea></label>
+        <button type="submit">Enviar reintento</button><p id="r2m" class="ok-msg" aria-live="polite"></p></form>
+        ${reint.length > 1 ? `<p class="tiny muted">Tienes ${reint.length - 1} más en «aún no». Uno por semana basta.</p>` : ""}${plegado ? "</div></details>" : ""}</section>`;
+    } else {
+      const sig = C.ENTREGAS.find(e => e.sem > sem);
+      h += `<section class="card"><h2>Tu entrega</h2><p class="empty">Esta semana no hay entrega.${sig ? ` La siguiente es la ${sig.n}, ${esc(sig.nombre.toLowerCase())}, y cierra el domingo ${C.fecha(sig.cierra)}.` : ""}</p></section>`;
+    }
+    return h;
+  }
+
+  /* ---------- Tu devolución (visible la semana en que vuelve) ---------- */
+  // Con la hoja: textos publicados. En el prototipo: un texto ficticio por entrega.
+  function devsDe(A, e) {
+    if (A.devoluciones) return A.devoluciones.filter(d => d.entrega === e.n).map(d => d.texto);
+    if (A.entregas[e.n] === "sin") return [];
+    return [`Lo que funciona: tu ${e.n === 1 ? "pregunta dice dónde y con quién" : "texto ya se puede seguir sin preguntarte"}. Una sola mejora: ${e.n === 1 ? "que tu objetivo general responda justo a tu pregunta" : "di qué harías si algo sale distinto"}.`];
+  }
+  function abierta(e) {
+    if (e.devolucion < sem) return true;
+    if (e.devolucion > sem) return false;
+    if (!API.real) return new URLSearchParams(location.search).get("dia") === "viernes";
+    return !!window.CONFIG.ensayo || Date.now() >= new Date(C.SEMANAS[sem].viernes + "T07:30:00-06:00").getTime();
+  }
+  function devolucion(A) {
+    const e = C.ENTREGAS.find(x => x.devolucion === sem);
+    if (!e || !A.entregas[e.n] || A.entregas[e.n] === "sin" || A.entregas[e.n] === "futura") return "";
+    // EVALUACION v5: primero el ejemplar fuerte, luego la propia, el viernes en clase. Antes del viernes a las 7:30 no se ven los textos.
+    // Prototipo: ?dia=viernes muestra cómo se ve desde el viernes. Ensayo: se ven siempre, para la prueba en seco.
+    const vie = C.SEMANAS[sem].viernes;
+    const t = abierta(e) ? devsDe(A, e) : [], ficticio = !A.devoluciones ? `<span class="tiny muted">Texto ficticio del prototipo.</span>` : "";
+    if (!t.length) return `<section class="card"><h2>Tu devolución · Entrega ${e.n}</h2><p class="empty">Llega el viernes ${C.fecha(vie)} en clase, después del ejemplar.</p></section>`;
+    const uno = x => `<div class="devo"><span>${esc(x)}</span></div>`;
+    return `<section class="card lead"><h2>Tu devolución · Entrega ${e.n}</h2>${t.slice(0, 2).map(uno).join("")}
+      ${t.length > 2 ? `<details><summary>Las otras ${t.length - 2}</summary><div class="stack">${t.slice(2).map(uno).join("")}</div></details>` : ""}${ficticio}
+      <p class="small"><b>¿Qué vas a cambiar?</b> ${e.criterios.length ? "Lo que quedó en «aún no» lo corriges y vuelve; cuenta tu última versión." : "Anótalo en tu borrador."}</p></section>`;
+  }
+
+  /* ---------- Tu protocolo ---------- */
+  function protocolo(A) {
+    if (!A.pregunta) return `<section class="card"><h2>Tu protocolo</h2><p class="empty">Todavía no tienes pregunta. La empiezas a construir el jueves 21 de enero.</p></section>`;
+    const ult = [...C.ENTREGAS].reverse().find(e => e.criterios.length && sem >= e.devolucion);
+    const crits = ult ? ult.criterios.map(c => {
+      const s = A.criterios[c];
+      return `<div class="crit"><span>${c}. ${esc(C.CRITERIOS[c - 1][0])}</span>${s ? `<span class="pill ${s.est === "bien" ? "ok" : "wait"}">${s.est === "bien" ? "bien" : "aún no"}</span>` : `<span class="pill">sin ver</span>`}</div>`;
+    }).join("") : "";
+    return `<section class="card"><h2>Tu protocolo</h2>
+      <div><span class="eyebrow">Tu pregunta</span><p style="font-weight:600">${esc(A.pregunta)}</p></div>
+      ${sem === 7 && (A.primera || API.leer("entrega", 1)?.campos?.[0]) ? `<div><span class="eyebrow">Tu pregunta en la entrega 1</span><p class="small">${esc(A.primera || API.leer("entrega", 1).campos[0])}</p></div>` : ""}
+      ${ult ? `<div class="crits"><span class="eyebrow">Entrega ${ult.n}</span>${crits}</div>` : `<p class="small muted">Tus criterios aparecen aquí cuando vuelva la primera devolución.</p>`}</section>`;
+  }
+
+  /* ---------- Ver todo ---------- */
+  function todo(A) {
+    const grid = `<div class="scroll-x"><table class="grid14"><thead><tr><th>Criterio</th>${C.ENTREGAS.map(e => `<th>E${e.n}</th>`).join("")}</tr></thead><tbody>${C.CRITERIOS.map(([n], i) => {
+      const c = i + 1, s = A.criterios[c];
+      return `<tr><td>${c}. ${esc(n)}</td>${C.ENTREGAS.map(e => {
+        if (!e.criterios.includes(c)) return `<td></td>`;
+        if (!s || s.entrega !== e.n) return `<td><span class="cell na" title="todavía no">·</span></td>`;
+        return `<td><span class="cell ${s.est === "bien" ? "ok" : "wait"}" title="${s.est === "bien" ? "bien" : "aún no"}">${s.est === "bien" ? "✓" : s.intentos}</span></td>`;
+      }).join("")}</tr>`;
+    }).join("")}</tbody></table></div><p class="tiny muted">✓ bien · número: aún no, con cuántos intentos · punto: todavía no se ve.</p>`;
+    const devs = C.ENTREGAS.filter(e => abierta(e) && A.entregas[e.n] !== "sin");
+    const vistas = (A.devoluciones || []).filter(d => C.ENTREGAS[d.entrega - 1] && abierta(C.ENTREGAS[d.entrega - 1]));
+    const conf = W.conferencia;
+    return `<details class="card"><summary>Ver todo</summary><div class="stack" style="gap:20px">
+      <div class="stack"><h3>Tus 12 criterios</h3>${grid}</div>
+      ${conf ? `<div class="stack"><h3>Prepara tu conferencia</h3><p class="small muted">Diez minutos. Ubícate en cada habilidad y anota la evidencia. Se lee en la conferencia misma.</p>
+        ${C.HABILIDADES.map((hb, i) => `<fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:6px"><legend style="font-weight:600;font-size:.9rem;margin-bottom:6px">${esc(hb)}</legend>
+          <div class="lvl">${C.NIVELES.map((nv, j) => `<label><input type="radio" name="h${i}" value="${j}">${esc(nv)}</label>`).join("")}</div>
+          <input type="text" placeholder="Evidencia: qué entrega, qué peldaño, qué jornada" aria-label="Evidencia de ${esc(hb)}"></fieldset>`).join("")}
+        ${A.meta ? `<p class="small"><b>Tu meta:</b> ${esc(A.meta)}</p>` : `<p class="small muted">En esta conferencia escribes tu meta: «al final podré hacer X, y lo mostraré con Y».</p>`}</div>` : ""}
+      <div class="stack"><h3>Tus devoluciones</h3>${A.devoluciones ? (vistas.length ? vistas.map(d => `<div class="devo"><b class="small">Entrega ${d.entrega} · ${esc(C.ENTREGAS[d.entrega - 1].nombre)}</b><span class="small">${esc(d.texto)}</span></div>`).join("") : `<p class="empty">Todavía no hay devoluciones.</p>`) : devs.length ? devs.map(e => `<div class="devo"><b class="small">Entrega ${e.n} · ${esc(e.nombre)}</b><span class="small">Lo que funciona: tu ${e.n === 1 ? "pregunta dice dónde y con quién" : "texto ya se puede seguir sin preguntarte"}. Una sola mejora: ${e.n === 1 ? "que tu objetivo general responda justo a tu pregunta" : "di qué harías si algo sale distinto"}.</span><span class="tiny muted">Texto ficticio del prototipo.</span></div>`).join("") : `<p class="empty">Todavía no hay devoluciones.</p>`}</div>
+      <div class="stack"><h3>El pacto</h3><ol class="small" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px">${C.PACTO5.map(l => `<li>${esc(l)}</li>`).join("")}</ol>
+        <table><tbody>${C.MAPA_NUMERO.map(([f, t]) => `<tr><th style="white-space:nowrap">${esc(f)}</th><td class="small">${esc(t)}</td></tr>`).join("")}</tbody></table>
+        <p class="tiny muted">Prórrogas que te quedan: ${A.comodines} de 2.</p></div>
+      <div class="stack"><h3>Si necesitas ayuda</h3><p class="small">Para usar una prórroga, avísale a Eduardo antes de que cierre la entrega; no tienes que explicar por qué. Para platicar de tu protocolo están las conferencias (semanas 5, 6, 11, 12 y 18) o el final de cualquier clase.</p></div>
+      <p class="small"><a href="mapa.html">El curso de un vistazo</a></p></div></details>`;
+  }
+
+  /* ---------- Pintar y conectar ---------- */
+  function pinta() {
+    const k = API.clave();
+    if (!k || (!API.real && !DEMO.CLAVES.includes(k))) return puerta();
+    API.estado(k, sem).then(A => { if (!A || A.error) { API.salir(); return puerta(); } dibuja(k, A); })
+      .catch(() => { app.innerHTML = `<section class="card"><h2>Sin conexión</h2><p class="small">No pude traer tu semana. Revisa la señal y vuelve a abrir la página.</p></section>`; });
+  }
+  function dibuja(k, A) {
+    A.entregas = A.entregas || {}; A.criterios = A.criterios || {};
+    app.innerHTML = `<header class="hrow"><div><span class="eyebrow">Métodos · Semana ${sem} · ${esc(W.etiqueta)}</span><h1>Esta semana</h1></div>
+        <button type="button" class="ghost" id="salir" style="min-height:36px;padding:6px 10px;font-size:.8rem">Salir<span class="mono quien"> · ${esc(k)}</span></button></header>
+      ${W.pregunta ? `<section class="card lead hero" aria-label="Pregunta de la semana"><img class="portada" src="semana-${String(sem).padStart(2, "0")}/imagenes/portada.jpg" alt="" onerror="this.remove()"><span class="eyebrow">Pregunta de la semana</span><p class="q">${esc(W.pregunta)}</p></section>` : `<section class="card lead hero"><span class="eyebrow">Semana 0</span><p class="q">Bienvenida. Empezamos el jueves 14 de enero a las 7:00.</p></section>`}
+      ${devolucion(A)}${antes(A)}${entrega(A)}${protocolo(A)}${todo(A)}`;
+    conecta(A);
+  }
+
+  function conecta(A) {
+    document.getElementById("salir").onclick = () => { API.salir(); pinta(); };
+    const vs = [...document.querySelectorAll(".vote button")];
+    vs.forEach(b => b.onclick = () => { vs.forEach(x => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); });
+    const s0 = document.getElementById("s0");
+    if (s0) s0.onclick = () => {
+      const v = vs.find(b => b.getAttribute("aria-pressed") === "true");
+      const m = document.getElementById("s0m");
+      if (!v) { m.style.color = "var(--alert)"; m.textContent = "Elige sí o no en el trato antes de enviar."; return; }
+      API.enviar("semana0", { voto: v.dataset.v, porque: document.getElementById("porque").value }); // anónimo
+      API.enviar("investigar", { id: 0, texto: document.getElementById("inv").value }); // con clave: se compara contigo en la semana 17
+      m.style.color = ""; m.textContent = "Listo. El resultado del grupo se ve el jueves.";
+    };
+    const pub = document.getElementById("pub");
+    if (pub) {
+      const pr = document.getElementById("pr");
+      if (pr) pr.oninput = () => document.getElementById("pro").textContent = "$" + pr.value;
+      const otras = () => {
+        const box = document.getElementById("otras"); if (!box) return;
+        const mias = API.leer("invertida", sem);
+        API.frases(sem).then(otrasF => {
+        const lista = [mias?.texto && "Tú: " + mias.texto, ...otrasF.filter(t => !mias || !t.endsWith(mias.texto))].filter(Boolean);
+        box.innerHTML = lista.map((t, i) => `<div class="frase"><span class="small">${esc(t)}</span>${i || !mias ? `<button type="button" aria-pressed="false" aria-label="Me sirvió">me sirvió</button>` : ""}</div>`).join("");
+        box.querySelectorAll("button").forEach(b => b.onclick = () => b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"));
+        box.classList.remove("hidden"); }).catch(() => {});
+      };
+      if (API.leer("invertida", sem)) otras();
+      pub.onclick = () => {
+        const fr = document.getElementById("fr"), m = document.getElementById("pubm");
+        if (fr && !fr.value.trim()) { m.style.color = "var(--alert)"; m.textContent = "Escribe tu frase primero."; return; }
+        const np = document.getElementById("np"); if (np) API.set("nombre", np.value.trim());
+        API.enviar("invertida", fr ? { id: sem, texto: fr.value.trim(), nombre: np ? np.value.trim() : "" } : { id: sem, valor: +pr.value }).then(r => {
+          m.style.color = ""; m.textContent = r.enCola ? "Guardado. Se envía cuando vuelva la señal." : (fr ? "Publicada. Mira lo que escribieron otros." : "Guardada. El jueves vemos la del grupo.");
+          pub.textContent = fr ? "Cambiar mi frase" : "Cambiar mi predicción"; otras();
+        });
+      };
+    }
+    const fe = document.getElementById("fe");
+    if (fe) fe.onsubmit = ev => {
+      ev.preventDefault();
+      const E = C.ENTREGAS[W.entrega - 1], fd = new FormData(fe);
+      const campos = E.campos.map((_, i) => (fd.get("c" + i) || "").trim());
+      const rev = [];
+      const minimo = i => E.n === 1 && i < 2 ? 10 : 40;
+      campos.forEach((t, i) => rev.push([t.length >= minimo(i), `«${E.campos[i][0]}» ${t ? (t.length >= minimo(i) ? "tiene contenido" : "está muy corto (" + t.length + " caracteres)") : "está vacío"}`]));
+      if (E.n === 1) { const inf = /^\s*[a-záéíóúñ]+(ar|er|ir)\b/i.test(campos[3]); rev.push([inf, inf ? "Tu objetivo general empieza con un verbo en infinitivo" : "Tu objetivo general no empieza con un verbo en infinitivo (estimar, describir, comparar…)"]); }
+      if (E.n === 3) { const np = campos[2].split(/\s+/).filter(Boolean).length; rev.push([np > 0 && np <= 200, np <= 200 ? `Tu resumen tiene ${np} palabras` : `Tu resumen tiene ${np} palabras: el máximo es 200`]); }
+      const auto = (E.auto || []).map((_, i) => !!fd.get("a" + i));
+      (E.auto || []).forEach((q, i) => { if (!auto[i]) rev.push([false, "Te falta: " + q]); });
+      if (fd.get("ia")) rev.push([(fd.get("ial") || "").trim().length > 5, (fd.get("ial") || "").trim().length > 5 ? "Dijiste cómo usaste la IA" : "Marcaste IA: falta la línea de cómo la usaste"]);
+      const ok = rev.every(r => r[0]);
+      API.enviar("entrega", { id: E.n, campos, auto, ia: !!fd.get("ia"), ial: fd.get("ial"), sobre: fd.get("sobre") });
+      document.getElementById("cot").innerHTML = `<div class="cot" role="status"><b>${ok ? "Recibida. No hay campos vacíos y marcaste todo." : "Recibida. Antes del domingo revisa esto:"}</b>
+        <ul>${rev.map(([b, t]) => `<li><span aria-hidden="true">${b ? "✓" : "○"}</span><span>${esc(t)}</span></li>`).join("")}</ul>
+        <span class="tiny muted">Revisé: que no haya campos vacíos ni muy cortos${E.n === 1 ? " y que tu objetivo empiece en infinitivo" : E.n === 3 ? " y el largo de tu resumen" : ""}, y lo que marcaste arriba. No revisé si tu trabajo es bueno: eso lo leemos personas. La devolución se ve el viernes ${C.fecha(C.SEMANAS[E.devolucion].viernes)}, en clase.</span></div>`;
+      fe.querySelector("button[type=submit]").textContent = "Reenviar";
+    };
+    const fr2 = document.getElementById("fr2");
+    if (fr2) fr2.onsubmit = ev => {
+      ev.preventDefault(); const fd = new FormData(fr2), m = document.getElementById("r2m");
+      if (!(fd.get("r") || "").trim()) { m.style.color = "var(--alert)"; m.textContent = "Falta la respuesta a revisores."; return; }
+      API.enviar("reintento", { v: fd.get("v"), r: fd.get("r") }); m.style.color = ""; m.textContent = "Reintento enviado. La respuesta llega en la semana.";
+    };
+  }
+
+  NAV_EST("semana");
+  pinta();
+})();
+</script>
+</body>
+</html>
